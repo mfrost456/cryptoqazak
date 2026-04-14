@@ -1,0 +1,1990 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CryptoQazaq - Қауіпсіз Крипто Платформасы</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #050508;
+            --bg-elevated: #0c0c12;
+            --bg-card: #12121a;
+            --fg: #f0f0f5;
+            --fg-muted: #7a7a8c;
+            --accent: #00d9ff;
+            --accent-secondary: #8b5cf6;
+            --success: #00ff9d;
+            --warning: #ffb800;
+            --error: #ff4757;
+            --border: #1e1e2a;
+        }
+
+        * { box-sizing: border-box; }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg);
+            color: var(--fg);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .font-display { font-family: 'Space Grotesk', sans-serif; }
+
+        /* Background Effects */
+        .bg-mesh {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .mesh-gradient {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.4;
+        }
+
+        .mesh-1 {
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+            top: -400px;
+            right: -200px;
+            animation: drift 25s ease-in-out infinite;
+        }
+
+        .mesh-2 {
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--accent-secondary) 0%, transparent 70%);
+            bottom: -300px;
+            left: -200px;
+            animation: drift 30s ease-in-out infinite reverse;
+        }
+
+        .mesh-3 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, var(--success) 0%, transparent 70%);
+            top: 50%;
+            left: 30%;
+            opacity: 0.2;
+            animation: drift 20s ease-in-out infinite;
+        }
+
+        @keyframes drift {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(40px, -40px) scale(1.1); }
+            66% { transform: translate(-30px, 30px) scale(0.9); }
+        }
+
+        .grid-overlay {
+            position: absolute;
+            inset: 0;
+            background-image: 
+                linear-gradient(rgba(30, 30, 42, 0.3) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(30, 30, 42, 0.3) 1px, transparent 1px);
+            background-size: 80px 80px;
+            mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black 20%, transparent 70%);
+        }
+
+        /* Page Transitions - FIXED */
+        .page {
+            position: fixed;
+            inset: 0;
+            overflow-y: auto;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: opacity 0.4s ease, transform 0.4s ease, visibility 0.4s ease;
+            z-index: 1;
+        }
+
+        .page.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+            z-index: 10;
+        }
+
+        /* Buttons */
+        .btn-primary {
+            position: relative;
+            background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-weight: 600;
+            color: white;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-primary::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, var(--accent), var(--accent-secondary));
+            filter: blur(20px);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: -1;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 40px rgba(0, 217, 255, 0.3);
+        }
+
+        .btn-primary:hover::before { opacity: 0.5; }
+        .btn-primary:active { transform: translateY(0); }
+
+        .btn-secondary {
+            padding: 12px 24px;
+            border-radius: 12px;
+            font-weight: 600;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--fg);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .btn-ghost {
+            padding: 10px 20px;
+            border-radius: 10px;
+            font-weight: 500;
+            background: transparent;
+            color: var(--fg-muted);
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-ghost:hover {
+            background: var(--bg-card);
+            color: var(--fg);
+        }
+
+        /* Cards */
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            transition: all 0.4s ease;
+        }
+
+        .card:hover {
+            border-color: rgba(0, 217, 255, 0.3);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-glass {
+            background: rgba(18, 18, 26, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+        }
+
+        /* Inputs */
+        .input {
+            width: 100%;
+            background: var(--bg);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 14px 16px;
+            font-size: 15px;
+            color: var(--fg);
+            transition: all 0.3s ease;
+        }
+
+        .input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(0, 217, 255, 0.1);
+        }
+
+        .input::placeholder { color: var(--fg-muted); }
+
+        /* Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Stagger Animation */
+        .stagger > * {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .stagger.visible > *:nth-child(1) { animation: fadeUp 0.6s 0.1s forwards; }
+        .stagger.visible > *:nth-child(2) { animation: fadeUp 0.6s 0.2s forwards; }
+        .stagger.visible > *:nth-child(3) { animation: fadeUp 0.6s 0.3s forwards; }
+        .stagger.visible > *:nth-child(4) { animation: fadeUp 0.6s 0.4s forwards; }
+        .stagger.visible > *:nth-child(5) { animation: fadeUp 0.6s 0.5s forwards; }
+        .stagger.visible > *:nth-child(6) { animation: fadeUp 0.6s 0.6s forwards; }
+
+        @keyframes fadeUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Feature Icon */
+        .feature-icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.1), rgba(139, 92, 246, 0.1));
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .card:hover .feature-icon {
+            background: linear-gradient(135deg, rgba(0, 217, 255, 0.2), rgba(139, 92, 246, 0.2));
+            border-color: var(--accent);
+            transform: scale(1.1);
+        }
+
+        /* OTP Input */
+        .otp-input {
+            width: 50px;
+            height: 60px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: 600;
+            background: var(--bg);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            color: var(--fg);
+            transition: all 0.3s ease;
+        }
+
+        .otp-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 4px rgba(0, 217, 255, 0.1);
+        }
+
+        /* Transaction */
+        .tx-item {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            padding: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .tx-item:hover {
+            border-color: var(--accent);
+            transform: translateX(4px);
+        }
+
+        /* Status Badge */
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 12px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .badge-success { background: rgba(0, 255, 157, 0.1); color: var(--success); }
+        .badge-warning { background: rgba(255, 184, 0, 0.1); color: var(--warning); }
+        .badge-error { background: rgba(255, 71, 87, 0.1); color: var(--error); }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(8px);
+            z-index: 100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.active { display: flex; }
+
+        .modal-content {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            max-width: 480px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            animation: modalIn 0.3s ease;
+        }
+
+        @keyframes modalIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Nav */
+        .nav-link {
+            color: var(--fg-muted);
+            font-weight: 500;
+            position: relative;
+            transition: color 0.3s ease;
+            text-decoration: none;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover { color: var(--fg); }
+        .nav-link:hover::after { width: 100%; }
+
+        /* Timer */
+        .timer {
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg); }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+        /* Focus Visible */
+        :focus-visible {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        /* Reduced Motion */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* Toast */
+        .toast-container {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            z-index: 200;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toast {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: toastIn 0.3s ease forwards;
+            max-width: 360px;
+        }
+
+        .toast.removing {
+            animation: toastOut 0.3s ease forwards;
+        }
+
+        @keyframes toastIn {
+            from { opacity: 0; transform: translateX(100px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        @keyframes toastOut {
+            to { opacity: 0; transform: translateX(100px); }
+        }
+
+        /* Pulse */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        .pulse { animation: pulse 2s ease-in-out infinite; }
+
+        /* Balance Card */
+        .balance-card {
+            background: linear-gradient(135deg, var(--bg-card), rgba(139, 92, 246, 0.1));
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .balance-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(0, 217, 255, 0.1), transparent 70%);
+            pointer-events: none;
+        }
+
+        /* Auth Tab */
+        .auth-tab {
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            color: var(--fg-muted);
+        }
+
+        .auth-tab.active {
+            background: var(--accent);
+            color: white;
+        }
+
+        /* Toggle Switch */
+        .toggle-switch {
+            position: relative;
+            width: 44px;
+            height: 24px;
+            background: var(--border);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .toggle-switch.active {
+            background: var(--accent);
+        }
+
+        .toggle-switch::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            left: 2px;
+            width: 20px;
+            height: 20px;
+            background: white;
+            border-radius: 50%;
+            transition: transform 0.3s ease;
+        }
+
+        .toggle-switch.active::after {
+            transform: translateX(20px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Background -->
+    <div class="bg-mesh">
+        <div class="mesh-gradient mesh-1"></div>
+        <div class="mesh-gradient mesh-2"></div>
+        <div class="mesh-gradient mesh-3"></div>
+        <div class="grid-overlay"></div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- ==================== LANDING PAGE ==================== -->
+    <div id="landingPage" class="page active">
+        <!-- Navigation -->
+        <nav class="fixed top-0 left-0 right-0 z-50 transition-all duration-300" id="mainNav">
+            <div class="max-w-7xl mx-auto px-6 py-4">
+                <div class="flex items-center justify-between">
+                    <a href="#" class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[var(--accent)] to-[var(--accent-secondary)] flex items-center justify-center">
+                            <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                            </svg>
+                        </div>
+                        <span class="font-display font-bold text-xl">CryptoQazaq</span>
+                    </a>
+
+                    <div class="hidden md:flex items-center gap-8">
+                        <a href="#features" class="nav-link">Мүмкіндіктер</a>
+                        <a href="#security" class="nav-link">Қауіпсіздік</a>
+                        <a href="#privacy" class="nav-link">Құпиялылық</a>
+                    </div>
+
+                    <div class="flex items-center gap-3">
+                        <button class="btn-ghost hidden sm:block" onclick="showPage('auth', 'login')">Кіру</button>
+                        <button class="btn-primary" onclick="showPage('auth', 'register')">Тіркелу</button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero -->
+        <section class="min-h-screen flex items-center justify-center pt-20 pb-16 relative">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div class="stagger" id="heroContent">
+                        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--bg-card)] border border-[var(--border)] mb-6">
+                            <span class="w-2 h-2 rounded-full bg-[var(--success)] pulse"></span>
+                            <span class="text-sm font-medium" style="color: var(--fg-muted)">100,000+ қолданушы</span>
+                        </div>
+
+                        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight mb-6">
+                            Қауіпсіз және жылдам<br>
+                            <span class="bg-gradient-to-r from-[var(--accent)] to-[var(--accent-secondary)] bg-clip-text text-transparent">крипто аударымдар</span>
+                        </h1>
+
+                        <p class="text-lg mb-8 max-w-lg" style="color: var(--fg-muted)">
+                            Тез, тегін және құпия аударымдар жасаңыз. Бастаушыларға ыңғайлы интерфейс және банктік деңгейдегі қауіпсіздік.
+                        </p>
+
+                        <div class="flex flex-wrap gap-4 mb-12">
+                            <button class="btn-primary flex items-center gap-2" onclick="showPage('auth', 'register')">
+                                <span>Бастау</span>
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/>
+                                </svg>
+                            </button>
+                            <button class="btn-secondary flex items-center gap-2" onclick="document.getElementById('features').scrollIntoView({behavior: 'smooth'})">
+                                <span>Толығырақ</span>
+                            </button>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-6">
+                            <div>
+                                <div class="font-display text-2xl sm:text-3xl font-bold text-[var(--accent)]">$50M+</div>
+                                <div class="text-sm" style="color: var(--fg-muted)">Аударым</div>
+                            </div>
+                            <div>
+                                <div class="font-display text-2xl sm:text-3xl font-bold text-[var(--accent)]">0%</div>
+                                <div class="text-sm" style="color: var(--fg-muted)">Комиссия</div>
+                            </div>
+                            <div>
+                                <div class="font-display text-2xl sm:text-3xl font-bold text-[var(--success)]">24/7</div>
+                                <div class="text-sm" style="color: var(--fg-muted)">Қолдау</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="reveal" id="heroCard">
+                        <div class="card-glass p-6 sm:p-8">
+                            <div class="flex items-center justify-between mb-6">
+                                <h3 class="font-display font-semibold text-lg">Демо баланс</h3>
+                                <span class="badge badge-success">
+                                    <span class="w-2 h-2 rounded-full bg-[var(--success)]"></span>
+                                    Белсенді
+                                </span>
+                            </div>
+
+                            <div class="mb-6">
+                                <div class="text-sm mb-1" style="color: var(--fg-muted)">Жалпы құны</div>
+                                <div class="font-display text-3xl sm:text-4xl font-bold">$12,458.32</div>
+                                <div class="flex items-center gap-1 mt-2" style="color: var(--success)">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
+                                    </svg>
+                                    <span class="text-sm font-medium">+8.24% бұл апта</span>
+                                </div>
+                            </div>
+
+                            <div class="space-y-3 mb-6">
+                                <div class="flex items-center justify-between p-3 rounded-xl bg-[var(--bg)]">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-orange-400 to-orange-600 flex items-center justify-center text-white font-bold text-sm">B</div>
+                                        <div>
+                                            <div class="font-medium">Bitcoin</div>
+                                            <div class="text-xs" style="color: var(--fg-muted)">0.2845 BTC</div>
+                                        </div>
+                                    </div>
+                                    <div class="text-right">
+                                        <div class="font-medium">$10,842</div>
+                                        <div class="text-xs text-[var(--success)]">+5.2%</div>
+                                    </div>
+                                </div>
+
+                                <div class="flex items-center justify-between p-3 rounded-xl bg-[var(--bg)]">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-blue-400 to-indigo-600 flex items-center justify-center text-white font-bold text-sm">E</div>
+                                        <div>
+                                            <div class="font-medium">Ethereum</div>
+                                            <div class="text-xs" style="color: var(--fg-muted)">1.156 ETH</div>
+                                        </div>
+                                    </div>
+                                    <div class="text-right">
+                                        <div class="font-medium">$1,616</div>
+                                        <div class="text-xs text-[var(--success)]">+12.4%</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button class="w-full py-3 rounded-xl bg-gradient-to-r from-[var(--accent)] to-[var(--accent-secondary)] text-white font-semibold hover:opacity-90 transition-opacity" onclick="showPage('auth', 'register')">
+                                Тіркелу және бастау
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features -->
+        <section id="features" class="py-24 relative">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="text-center mb-16 reveal">
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold mb-4">Неге CryptoQazaq?</h2>
+                    <p class="text-lg max-w-2xl mx-auto" style="color: var(--fg-muted)">
+                        Бастаушыларға арналған ыңғайлы және кәсіби трейдерлер үшін қуатты құрал
+                    </p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 stagger" id="featuresGrid">
+                    <div class="card p-6">
+                        <div class="feature-icon mb-4">
+                            <svg class="w-6 h-6 text-[var(--accent)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-semibold text-lg mb-2">Жылдам аударым</h3>
+                        <p class="text-sm" style="color: var(--fg-muted)">
+                            Транзакциялар бірнеше секундта өңделеді. Кез келген уақытта, кез келген жерде.
+                        </p>
+                    </div>
+
+                    <div class="card p-6">
+                        <div class="feature-icon mb-4">
+                            <svg class="w-6 h-6 text-[var(--accent)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-semibold text-lg mb-2">Тегін комиссия</h3>
+                        <p class="text-sm" style="color: var(--fg-muted)">
+                            Ішкі аударымдар үшін ешқандай комиссия жоқ. Барынша үнемдеңіз.
+                        </p>
+                    </div>
+
+                    <div class="card p-6">
+                        <div class="feature-icon mb-4">
+                            <svg class="w-6 h-6 text-[var(--accent)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-semibold text-lg mb-2">Қауіпсіз сақтау</h3>
+                        <p class="text-sm" style="color: var(--fg-muted)">
+                            Холодный кошелькі және көп деңгейлі шифрлаумен қорғау.
+                        </p>
+                    </div>
+
+                    <div class="card p-6">
+                        <div class="feature-icon mb-4">
+                            <svg class="w-6 h-6 text-[var(--accent)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-semibold text-lg mb-2">Мобильді қолайлы</h3>
+                        <p class="text-sm" style="color: var(--fg-muted)">
+                            Кез келген құрылғыдан қол жеткізіңіз. iOS және Android қосымшалары.
+                        </p>
+                    </div>
+
+                    <div class="card p-6">
+                        <div class="feature-icon mb-4">
+                            <svg class="w-6 h-6 text-[var(--accent)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-semibold text-lg mb-2">24/7 Қолдау</h3>
+                        <p class="text-sm" style="color: var(--fg-muted)">
+                            Күні-түні техникалық көмек. Сұрақтарыңызға жылдам жауап.
+                        </p>
+                    </div>
+
+                    <div class="card p-6">
+                        <div class="feature-icon mb-4">
+                            <svg class="w-6 h-6 text-[var(--accent)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-semibold text-lg mb-2">Нақты уақыт</h3>
+                        <p class="text-sm" style="color: var(--fg-muted)">
+                            Бағалар және транзакциялар нақты уақытта жаңарып отырады.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Security -->
+        <section id="security" class="py-24 relative">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="grid lg:grid-cols-2 gap-12 items-center">
+                    <div class="reveal">
+                        <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[var(--bg-card)] border border-[var(--border)] mb-6">
+                            <svg class="w-4 h-4 text-[var(--success)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                            </svg>
+                            <span class="text-sm font-medium" style="color: var(--fg-muted)">Қауіпсіздік</span>
+                        </div>
+
+                        <h2 class="font-display text-3xl sm:text-4xl font-bold mb-6">
+                            Активтеріңіз<br>
+                            <span class="text-[var(--accent)]">қауіпсіз сақталады</span>
+                        </h2>
+
+                        <p class="text-lg mb-8" style="color: var(--fg-muted)">
+                            Банк деңгейіндегі шифрлау және көп факторлы аутентификация сіздің қаражатыңызды қорғайды.
+                        </p>
+
+                        <div class="space-y-4">
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-[var(--accent)]/10 flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5 text-[var(--accent)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold mb-1">256-бит AES шифрлау</h4>
+                                    <p class="text-sm" style="color: var(--fg-muted)">Деректер ең жоғары деңгейде қорғалған</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-[var(--accent)]/10 flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5 text-[var(--accent)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold mb-1">2FA қорғаныс</h4>
+                                    <p class="text-sm" style="color: var(--fg-muted)">Екі факторлы аутентификациямен қосымша қорғаныс</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-10 h-10 rounded-xl bg-[var(--accent)]/10 flex items-center justify-center shrink-0">
+                                    <svg class="w-5 h-5 text-[var(--accent)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <h4 class="font-semibold mb-1">Холодный кошелек</h4>
+                                    <p class="text-sm" style="color: var(--fg-muted)">Активтердің 90%-ы офлайн режимде сақталады</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="reveal">
+                        <div class="card p-8">
+                            <div class="text-center mb-8">
+                                <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-[var(--accent)]/20 to-[var(--accent-secondary)]/20 flex items-center justify-center mx-auto mb-4">
+                                    <svg class="w-10 h-10 text-[var(--accent)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                                    </svg>
+                                </div>
+                                <h3 class="font-display text-xl font-semibold mb-2">Қауіпсіздік кепілі</h3>
+                                <p class="text-sm" style="color: var(--fg-muted)">Соңғы 3 жылда ешқандай бұзу жағдайы тіркелген жоқ</p>
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-4">
+                                <div class="text-center p-4 rounded-xl bg-[var(--bg)]">
+                                    <div class="font-display text-2xl font-bold text-[var(--accent)]">0</div>
+                                    <div class="text-xs" style="color: var(--fg-muted)">Бұзу жағдайлары</div>
+                                </div>
+                                <div class="text-center p-4 rounded-xl bg-[var(--bg)]">
+                                    <div class="font-display text-2xl font-bold text-[var(--accent)]">99.9%</div>
+                                    <div class="text-xs" style="color: var(--fg-muted)">Uptime</div>
+                                </div>
+                                <div class="text-center p-4 rounded-xl bg-[var(--bg)]">
+                                    <div class="font-display text-2xl font-bold text-[var(--accent)]">256-bit</div>
+                                    <div class="text-xs" style="color: var(--fg-muted)">Шифрлау</div>
+                                </div>
+                                <div class="text-center p-4 rounded-xl bg-[var(--bg)]">
+                                    <div class="font-display text-2xl font-bold text-[var(--accent)]">24/7</div>
+                                    <div class="text-xs" style="color: var(--fg-muted)">Мониторинг</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Privacy -->
+        <section id="privacy" class="py-24 relative">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="card-glass p-8 sm:p-12 reveal">
+                    <div class="grid lg:grid-cols-2 gap-12 items-center">
+                        <div>
+                            <h2 class="font-display text-3xl sm:text-4xl font-bold mb-6">
+                                Құпиялылық - біздің<br>
+                                <span class="text-[var(--accent)]">басымдығымыз</span>
+                            </h2>
+                            <p class="text-lg mb-6" style="color: var(--fg-muted)">
+                                Сіздің деректеріңіз тек сізге ғана тиесілі. Біз ешқашан үшінші тұлғалармен бөліспейміз.
+                            </p>
+                            <ul class="space-y-3">
+                                <li class="flex items-center gap-3">
+                                    <svg class="w-5 h-5 text-[var(--success)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                    </svg>
+                                    <span>Толық анонимділік мүмкіндігі</span>
+                                </li>
+                                <li class="flex items-center gap-3">
+                                    <svg class="w-5 h-5 text-[var(--success)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                    </svg>
+                                    <span>Деректерді жою құқығы</span>
+                                </li>
+                                <li class="flex items-center gap-3">
+                                    <svg class="w-5 h-5 text-[var(--success)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                    </svg>
+                                    <span>KYC/AML сәйкестігі</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="card p-6 text-center">
+                                <svg class="w-8 h-8 text-[var(--accent)] mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064"/>
+                                </svg>
+                                <div class="font-semibold mb-1">Анонимділік</div>
+                                <div class="text-xs" style="color: var(--fg-muted)">Жеке деректер қорғалған</div>
+                            </div>
+
+                            <div class="card p-6 text-center">
+                                <svg class="w-8 h-8 text-[var(--accent)] mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                                </svg>
+                                <div class="font-semibold mb-1">Қорғаныс</div>
+                                <div class="text-xs" style="color: var(--fg-muted)">Көп деңгейлі шифрлау</div>
+                            </div>
+
+                            <div class="card p-6 text-center">
+                                <svg class="w-8 h-8 text-[var(--accent)] mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                                </svg>
+                                <div class="font-semibold mb-1">Құпия</div>
+                                <div class="text-xs" style="color: var(--fg-muted)">End-to-end шифрлау</div>
+                            </div>
+
+                            <div class="card p-6 text-center">
+                                <svg class="w-8 h-8 text-[var(--accent)] mx-auto mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                                </svg>
+                                <div class="font-semibold mb-1">Басқару</div>
+                                <div class="text-xs" style="color: var(--fg-muted)">Деректерді жою</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA -->
+        <section class="py-24 relative">
+            <div class="max-w-4xl mx-auto px-6 text-center reveal">
+                <h2 class="font-display text-3xl sm:text-4xl font-bold mb-6">
+                    Қазір бастаңыз
+                </h2>
+                <p class="text-lg mb-8 max-w-2xl mx-auto" style="color: var(--fg-muted)">
+                    Тіркелу барысында бірде-бір ақы алынбайды. Тек бірнеше минутта өз аккаунтыңызды құрыңыз.
+                </p>
+                <button class="btn-primary text-lg px-10 py-4" onclick="showPage('auth', 'register')">
+                    Тегін тіркелу
+                </button>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="py-12 border-t border-[var(--border)] relative">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="grid md:grid-cols-4 gap-8 mb-8">
+                    <div>
+                        <div class="flex items-center gap-3 mb-4">
+                            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[var(--accent)] to-[var(--accent-secondary)] flex items-center justify-center">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                </svg>
+                            </div>
+                            <span class="font-display font-bold text-xl">CryptoQazaq</span>
+                        </div>
+                        <p class="text-sm" style="color: var(--fg-muted)">
+                            Қазақстанның ең сенімді криптовалют платформасы.
+                        </p>
+                    </div>
+
+                    <div>
+                        <h4 class="font-semibold mb-4">Өнімдер</h4>
+                        <ul class="space-y-2 text-sm" style="color: var(--fg-muted)">
+                            <li><a href="#" class="hover:text-[var(--accent)] transition-colors">Wallet</a></li>
+                            <li><a href="#" class="hover:text-[var(--accent)] transition-colors">Exchange</a></li>
+                            <li><a href="#" class="hover:text-[var(--accent)] transition-colors">Staking</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="font-semibold mb-4">Компания</h4>
+                        <ul class="space-y-2 text-sm" style="color: var(--fg-muted)">
+                            <li><a href="#" class="hover:text-[var(--accent)] transition-colors">Біз туралы</a></li>
+                            <li><a href="#" class="hover:text-[var(--accent)] transition-colors">Қарым-қатынас</a></li>
+                            <li><a href="#" class="hover:text-[var(--accent)] transition-colors">Карьера</a></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="font-semibold mb-4">Қолдау</h4>
+                        <ul class="space-y-2 text-sm" style="color: var(--fg-muted)">
+                            <li><a href="#" class="hover:text-[var(--accent)] transition-colors">Көмек орталығы</a></li>
+                            <li><a href="#" class="hover:text-[var(--accent)] transition-colors">FAQ</a></li>
+                            <li><a href="#" class="hover:text-[var(--accent)] transition-colors">support@cryptoqazaq.kz</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="flex flex-col md:flex-row items-center justify-between pt-8 border-t border-[var(--border)]">
+                    <p class="text-sm mb-4 md:mb-0" style="color: var(--fg-muted)">2025 CryptoQazaq. Барлық құқықтар қорғалған.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <!-- ==================== AUTH PAGE ==================== -->
+    <div id="authPage" class="page">
+        <div class="min-h-screen flex items-center justify-center p-6 relative">
+            <div class="w-full max-w-md">
+                <!-- Back Button -->
+                <button class="flex items-center gap-2 text-[var(--fg-muted)] hover:text-[var(--fg)] transition-colors mb-8" onclick="showPage('landing')">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                    </svg>
+                    <span>Артқа</span>
+                </button>
+
+                <!-- Auth Card -->
+                <div class="card p-8">
+                    <!-- Logo -->
+                    <div class="flex items-center justify-center gap-3 mb-8">
+                        <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-[var(--accent)] to-[var(--accent-secondary)] flex items-center justify-center">
+                            <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- Tabs -->
+                    <div class="flex gap-2 p-1 rounded-xl bg-[var(--bg)] mb-6">
+                        <button class="auth-tab flex-1 py-3 rounded-lg font-semibold transition-all" id="loginTab" onclick="switchAuthTab('login')">Кіру</button>
+                        <button class="auth-tab flex-1 py-3 rounded-lg font-semibold transition-all" id="registerTab" onclick="switchAuthTab('register')">Тіркелу</button>
+                    </div>
+
+                    <!-- Login Form -->
+                    <form id="loginForm" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium mb-2" style="color: var(--fg-muted)">Email</label>
+                            <input type="email" class="input" placeholder="email@example.com" id="loginEmail" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2" style="color: var(--fg-muted)">Құпия сөз</label>
+                            <div class="relative">
+                                <input type="password" class="input pr-12" placeholder="Құпия сөзіңіз" id="loginPassword" required>
+                                <button type="button" class="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[var(--fg-muted)] hover:text-[var(--fg)]" onclick="togglePassword('loginPassword')">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <label class="flex items-center gap-2 cursor-pointer">
+                                <input type="checkbox" class="w-4 h-4 rounded border-[var(--border)] accent-[var(--accent)]">
+                                <span class="text-sm" style="color: var(--fg-muted)">Есте сақтау</span>
+                            </label>
+                        </div>
+                        <button type="submit" class="btn-primary w-full">Кіру</button>
+                    </form>
+
+                    <!-- Register Form -->
+                    <form id="registerForm" class="hidden space-y-4">
+                        <div>
+                            <label class="block text-sm font-medium mb-2" style="color: var(--fg-muted)">Аты-жөні</label>
+                            <input type="text" class="input" placeholder="Атыңыз" id="registerName" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2" style="color: var(--fg-muted)">Email</label>
+                            <input type="email" class="input" placeholder="email@example.com" id="registerEmail" required>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2" style="color: var(--fg-muted)">Құпия сөз</label>
+                            <div class="relative">
+                                <input type="password" class="input pr-12" placeholder="Кемінде 8 таңба" id="registerPassword" required minlength="8">
+                                <button type="button" class="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-[var(--fg-muted)] hover:text-[var(--fg)]" onclick="togglePassword('registerPassword')">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <div class="mt-2 h-1 rounded-full bg-[var(--bg)] overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-[var(--error)] to-[var(--success)] transition-all" id="passwordStrength" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium mb-2" style="color: var(--fg-muted)">Құпия сөзді қайталаңыз</label>
+                            <input type="password" class="input" placeholder="Құпия сөзді қайталаңыз" id="registerPasswordConfirm" required>
+                        </div>
+                        <label class="flex items-start gap-2 cursor-pointer">
+                            <input type="checkbox" class="w-4 h-4 mt-1 rounded border-[var(--border)] accent-[var(--accent)]" required>
+                            <span class="text-sm" style="color: var(--fg-muted)">
+                                Мен <a href="#" class="text-[var(--accent)]">Қолданушы келісімімен</a> келісемін
+                            </span>
+                        </label>
+                        <button type="submit" class="btn-primary w-full">Тіркелу</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== VERIFICATION PAGE ==================== -->
+    <div id="verificationPage" class="page">
+        <div class="min-h-screen flex items-center justify-center p-6 relative">
+            <div class="w-full max-w-md text-center">
+                <div class="card p-8">
+                    <!-- Email Sent Icon -->
+                    <div class="w-20 h-20 rounded-2xl bg-gradient-to-br from-[var(--accent)]/20 to-[var(--accent-secondary)]/20 flex items-center justify-center mx-auto mb-6">
+                        <svg class="w-10 h-10 text-[var(--accent)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                        </svg>
+                    </div>
+
+                    <h2 class="font-display text-2xl font-bold mb-2">Email растаңыз</h2>
+                    <p class="mb-6" style="color: var(--fg-muted)">
+                        Біз <span class="text-[var(--accent)]" id="verificationEmail">email@example.com</span> адресіне растау сілтемесін жібердік.
+                    </p>
+
+                    <!-- Timer -->
+                    <div class="mb-6 p-4 rounded-xl bg-[var(--bg)]">
+                        <div class="text-sm mb-2" style="color: var(--fg-muted)">Сілтеме мерзімі аяқталады:</div>
+                        <div class="font-display text-2xl font-bold text-[var(--warning)] timer" id="verificationTimer">15:00</div>
+                    </div>
+
+                    <!-- OTP Input -->
+                    <div class="mb-6">
+                        <div class="text-sm mb-3" style="color: var(--fg-muted)">Немесе OTP кодты енгізіңіз:</div>
+                        <div class="flex justify-center gap-2" id="otpInputs">
+                            <input type="text" class="otp-input" maxlength="1" data-index="0" inputmode="numeric">
+                            <input type="text" class="otp-input" maxlength="1" data-index="1" inputmode="numeric">
+                            <input type="text" class="otp-input" maxlength="1" data-index="2" inputmode="numeric">
+                            <input type="text" class="otp-input" maxlength="1" data-index="3" inputmode="numeric">
+                            <input type="text" class="otp-input" maxlength="1" data-index="4" inputmode="numeric">
+                            <input type="text" class="otp-input" maxlength="1" data-index="5" inputmode="numeric">
+                        </div>
+                    </div>
+
+                    <button class="btn-primary w-full mb-4" onclick="verifyOTP()">Растау</button>
+
+                    <div class="text-sm" style="color: var(--fg-muted)">
+                        Хат келмеді ме? 
+                        <button class="text-[var(--accent)] hover:underline" id="resendBtn" onclick="resendVerification()">Қайта жіберу</button>
+                    </div>
+                </div>
+
+                <!-- Demo Hint -->
+                <div class="mt-4 p-4 rounded-xl border border-[var(--warning)]/30 bg-[var(--warning)]/5">
+                    <p class="text-sm" style="color: var(--warning)">
+                        Демо үшін OTP коды: <strong>123456</strong>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== DASHBOARD PAGE ==================== -->
+    <div id="dashboardPage" class="page">
+        <!-- Dashboard Nav -->
+        <nav class="fixed top-0 left-0 right-0 z-50 bg-[var(--bg-elevated)] border-b border-[var(--border)]">
+            <div class="max-w-7xl mx-auto px-6 py-4">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-8">
+                        <a href="#" class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[var(--accent)] to-[var(--accent-secondary)] flex items-center justify-center">
+                                <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                </svg>
+                            </div>
+                            <span class="font-display font-bold text-xl">CryptoQazaq</span>
+                        </a>
+                    </div>
+
+                    <div class="flex items-center gap-4">
+                        <button class="btn-ghost flex items-center gap-2" onclick="openModal('receiveModal')">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+                            </svg>
+                            <span class="hidden sm:inline">Қабылдау</span>
+                        </button>
+                        <button class="btn-primary flex items-center gap-2" onclick="openModal('sendModal')">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+                            </svg>
+                            <span class="hidden sm:inline">Жіберу</span>
+                        </button>
+                        <div class="relative">
+                            <button class="w-10 h-10 rounded-full bg-gradient-to-br from-[var(--accent)] to-[var(--accent-secondary)] flex items-center justify-center text-white font-bold" onclick="toggleUserMenu()">
+                                <span id="userInitial">A</span>
+                            </button>
+                            <div class="absolute right-0 top-14 w-56 card p-2 hidden" id="userMenu">
+                                <div class="p-3 border-b border-[var(--border)] mb-2">
+                                    <div class="font-semibold" id="userName">Азамат</div>
+                                    <div class="text-sm" style="color: var(--fg-muted)" id="userEmail">azamat@example.com</div>
+                                </div>
+                                <button class="w-full text-left px-3 py-2 rounded-lg hover:bg-[var(--bg)] transition-colors flex items-center gap-2" onclick="showSection('settings')">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                    </svg>
+                                    Параметрлер
+                                </button>
+                                <button class="w-full text-left px-3 py-2 rounded-lg hover:bg-[var(--bg)] transition-colors flex items-center gap-2 text-[var(--error)]" onclick="logout()">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                                    </svg>
+                                    Шығу
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Dashboard Content -->
+        <div class="pt-24 pb-12 px-6 relative">
+            <div class="max-w-7xl mx-auto">
+                <!-- Main Dashboard -->
+                <div id="mainDashboard">
+                    <!-- Balance Card -->
+                    <div class="balance-card p-6 sm:p-8 mb-8">
+                        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                            <div>
+                                <div class="text-sm mb-2" style="color: var(--fg-muted)">Жалпы баланс</div>
+                                <div class="font-display text-4xl sm:text-5xl font-bold mb-2" id="totalBalance">$12,458.32</div>
+                                <div class="flex items-center gap-2">
+                                    <span class="badge badge-success">
+                                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"/>
+                                        </svg>
+                                        +8.24%
+                                    </span>
+                                    <span class="text-sm" style="color: var(--fg-muted)">Соңғы 7 күнде</span>
+                                </div>
+                            </div>
+
+                            <div class="flex gap-3">
+                                <button class="btn-secondary flex items-center gap-2" onclick="openModal('receiveModal')">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+                                    </svg>
+                                    Қабылдау
+                                </button>
+                                <button class="btn-primary flex items-center gap-2" onclick="openModal('sendModal')">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+                                    </svg>
+                                    Жіберу
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Assets & Transactions -->
+                    <div class="grid lg:grid-cols-3 gap-6">
+                        <!-- Assets -->
+                        <div class="lg:col-span-1">
+                            <div class="card p-6">
+                                <h3 class="font-display font-semibold text-lg mb-4">Активтер</h3>
+                                <div class="space-y-3" id="assetsList">
+                                    <!-- Rendered by JS -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Recent Transactions -->
+                        <div class="lg:col-span-2">
+                            <div class="card p-6">
+                                <div class="flex items-center justify-between mb-4">
+                                    <h3 class="font-display font-semibold text-lg">Соңғы транзакциялар</h3>
+                                    <button class="text-sm text-[var(--accent)] hover:underline">Барлығын көру</button>
+                                </div>
+                                <div class="space-y-3" id="transactionsList">
+                                    <!-- Rendered by JS -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
+                        <div class="card p-5 cursor-pointer hover:border-[var(--accent)]" onclick="openModal('sendModal')">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-xl bg-[var(--accent)]/10 flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-[var(--accent)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="font-semibold">Жіберу</div>
+                                    <div class="text-xs" style="color: var(--fg-muted)">Ақша аудару</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card p-5 cursor-pointer hover:border-[var(--accent)]" onclick="openModal('receiveModal')">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-xl bg-[var(--success)]/10 flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-[var(--success)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="font-semibold">Қабылдау</div>
+                                    <div class="text-xs" style="color: var(--fg-muted)">QR код</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card p-5 cursor-pointer hover:border-[var(--accent)]">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-xl bg-[var(--accent-secondary)]/10 flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-[var(--accent-secondary)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="font-semibold">Алмастыру</div>
+                                    <div class="text-xs" style="color: var(--fg-muted)">Swap</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card p-5 cursor-pointer hover:border-[var(--accent)]" onclick="showSection('settings')">
+                            <div class="flex items-center gap-3">
+                                <div class="w-12 h-12 rounded-xl bg-[var(--warning)]/10 flex items-center justify-center">
+                                    <svg class="w-6 h-6 text-[var(--warning)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="font-semibold">Параметрлер</div>
+                                    <div class="text-xs" style="color: var(--fg-muted)">Қауіпсіздік</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Settings Section -->
+                <div id="settingsSection" class="hidden">
+                    <button class="flex items-center gap-2 text-[var(--fg-muted)] hover:text-[var(--fg)] transition-colors mb-6" onclick="showSection('main')">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/>
+                        </svg>
+                        Артқа
+                    </button>
+
+                    <h2 class="font-display text-2xl font-bold mb-6">Параметрлер</h2>
+
+                    <div class="grid gap-6">
+                        <!-- Security Settings -->
+                        <div class="card p-6">
+                            <h3 class="font-display font-semibold text-lg mb-6">Қауіпсіздік</h3>
+
+                            <div class="space-y-6">
+                                <!-- Change Password -->
+                                <div>
+                                    <h4 class="font-semibold mb-4">Құпия сөзді өзгерту</h4>
+                                    <form id="changePasswordForm" class="space-y-4 max-w-md">
+                                        <div>
+                                            <label class="block text-sm font-medium mb-2" style="color: var(--fg-muted)">Ағымдағы құпия сөз</label>
+                                            <input type="password" class="input" placeholder="Ағымдағы құпия сөз" required>
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-medium mb-2" style="color: var(--fg-muted)">Жаңа құпия сөз</label>
+                                            <input type="password" class="input" placeholder="Жаңа құпия сөз" required minlength="8">
+                                        </div>
+                                        <div>
+                                            <label class="block text-sm font-medium mb-2" style="color: var(--fg-muted)">Жаңа құпия сөзді қайталаңыз</label>
+                                            <input type="password" class="input" placeholder="Жаңа құпия сөзді қайталаңыз" required>
+                                        </div>
+                                        <button type="submit" class="btn-primary">Сақтау</button>
+                                    </form>
+                                </div>
+
+                                <div class="border-t border-[var(--border)] pt-6">
+                                    <div class="flex items-center justify-between max-w-md">
+                                        <div>
+                                            <h4 class="font-semibold">Екі факторлы аутентификация (2FA)</h4>
+                                            <p class="text-sm" style="color: var(--fg-muted)">Аккаунтыңызды қосымша қорғаңыз</p>
+                                        </div>
+                                        <button class="btn-secondary" id="twoFABtn" onclick="toggle2FA()">Қосу</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Account Info -->
+                        <div class="card p-6">
+                            <h3 class="font-display font-semibold text-lg mb-6">Аккаунт мәліметтері</h3>
+                            <div class="space-y-4 max-w-md">
+                                <div>
+                                    <label class="block text-sm font-medium mb-2" style="color: var(--fg-muted)">Аты-жөні</label>
+                                    <input type="text" class="input" id="settingsName" value="Азамат">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2" style="color: var(--fg-muted)">Email</label>
+                                    <input type="email" class="input" id="settingsEmail" value="azamat@example.com" disabled>
+                                </div>
+                                <button class="btn-primary">Сақтау</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== MODALS ==================== -->
+    <!-- Send Modal -->
+    <div class="modal-overlay" id="sendModal">
+        <div class="modal-content p-6">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="font-display text-xl font-semibold">Ақша жіберу</h3>
+                <button class="p-2 hover:bg-[var(--bg)] rounded-lg transition-colors" onclick="closeModal('sendModal')" aria-label="Жабу">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <form id="sendForm" class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium mb-2" style="color: var(--fg-muted)">Валюта</label>
+                    <select class="input cursor-pointer" id="sendCurrency">
+                        <option value="btc">Bitcoin (BTC)</option>
+                        <option value="eth">Ethereum (ETH)</option>
+                        <option value="usdt">Tether (USDT)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-2" style="color: var(--fg-muted)">Алушы адресі</label>
+                    <input type="text" class="input" placeholder="0x... немесе email" id="sendAddress" required>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium mb-2" style="color: var(--fg-muted)">Сумма</label>
+                    <div class="relative">
+                        <input type="number" class="input pr-20" placeholder="0.00" id="sendAmount" required step="0.0001">
+                        <span class="absolute right-4 top-1/2 -translate-y-1/2 text-sm font-medium" style="color: var(--fg-muted)" id="sendCurrencyLabel">BTC</span>
+                    </div>
+                </div>
+                <div class="p-4 rounded-xl bg-[var(--bg)]">
+                    <div class="flex justify-between text-sm mb-2">
+                        <span style="color: var(--fg-muted)">Комиссия</span>
+                        <span class="text-[var(--success)]">$0.00 (Тегін)</span>
+                    </div>
+                    <div class="flex justify-between text-sm">
+                        <span style="color: var(--fg-muted)">Жету уақыты</span>
+                        <span>~2 минут</span>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary w-full">Жіберу</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Receive Modal -->
+    <div class="modal-overlay" id="receiveModal">
+        <div class="modal-content p-6 text-center">
+            <div class="flex items-center justify-between mb-6">
+                <h3 class="font-display text-xl font-semibold">Ақша қабылдау</h3>
+                <button class="p-2 hover:bg-[var(--bg)] rounded-lg transition-colors" onclick="closeModal('receiveModal')" aria-label="Жабу">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="mb-6">
+                <label class="block text-sm font-medium mb-2 text-left" style="color: var(--fg-muted)">Валюта</label>
+                <select class="input cursor-pointer" id="receiveCurrency">
+                    <option value="btc">Bitcoin (BTC)</option>
+                    <option value="eth">Ethereum (ETH)</option>
+                    <option value="usdt">Tether (USDT)</option>
+                </select>
+            </div>
+
+            <div class="bg-white p-4 rounded-xl inline-block mb-4">
+                <svg class="w-40 h-40" viewBox="0 0 100 100" id="qrCode">
+                    <rect fill="#000" x="10" y="10" width="20" height="20"/>
+                    <rect fill="#000" x="70" y="10" width="20" height="20"/>
+                    <rect fill="#000" x="10" y="70" width="20" height="20"/>
+                    <rect fill="#000" x="40" y="10" width="10" height="10"/>
+                    <rect fill="#000" x="40" y="40" width="20" height="20"/>
+                    <rect fill="#000" x="70" y="40" width="10" height="10"/>
+                    <rect fill="#000" x="10" y="40" width="10" height="10"/>
+                    <rect fill="#000" x="40" y="70" width="10" height="10"/>
+                    <rect fill="#000" x="70" y="70" width="20" height="10"/>
+                    <rect fill="#000" x="80" y="80" width="10" height="10"/>
+                </svg>
+            </div>
+
+            <div class="p-3 rounded-xl bg-[var(--bg)] flex items-center gap-2">
+                <code class="text-sm flex-1 truncate" id="receiveAddress">bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh</code>
+                <button class="p-2 hover:bg-[var(--card)] rounded-lg transition-colors" onclick="copyAddress()" aria-label="Көшіру">
+                    <svg class="w-5 h-5 text-[var(--accent)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div class="modal-overlay" id="successModal">
+        <div class="modal-content p-8 text-center">
+            <div class="w-20 h-20 rounded-full bg-[var(--success)]/10 flex items-center justify-center mx-auto mb-6">
+                <svg class="w-10 h-10 text-[var(--success)]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                </svg>
+            </div>
+            <h3 class="font-display text-2xl font-bold mb-2" id="successTitle">Сәтті!</h3>
+            <p class="mb-6" style="color: var(--fg-muted)" id="successMessage">Аударым сәтті жіберілді.</p>
+            <button class="btn-primary" onclick="closeModal('successModal')">Жабу</button>
+        </div>
+    </div>
+
+    <script>
+        // ==================== DATA ====================
+        const assets = [
+            { symbol: 'BTC', name: 'Bitcoin', amount: 0.2845, value: 10842, change: 5.2, color: 'from-orange-400 to-orange-600' },
+            { symbol: 'ETH', name: 'Ethereum', amount: 1.156, value: 1616, change: 12.4, color: 'from-blue-400 to-indigo-600' },
+            { symbol: 'USDT', name: 'Tether', amount: 1000, value: 1000, change: 0, color: 'from-green-400 to-green-600' },
+        ];
+
+        const transactions = [
+            { id: 1, type: 'receive', amount: '0.0521 BTC', value: '$1,984', from: '0x8f3...a92', date: '2025-01-15 14:32', status: 'completed' },
+            { id: 2, type: 'send', amount: '0.5 ETH', value: '$700', to: '0x2c1...f47', date: '2025-01-14 09:15', status: 'completed' },
+            { id: 3, type: 'receive', amount: '500 USDT', value: '$500', from: '0x9d4...b21', date: '2025-01-13 18:45', status: 'completed' },
+            { id: 4, type: 'send', amount: '0.01 BTC', value: '$382', to: '0x7e2...c89', date: '2025-01-12 11:20', status: 'pending' },
+        ];
+
+        // ==================== STATE ====================
+        let currentUser = null;
+        let verificationTimer = null;
+        let verificationTime = 900;
+
+        // ==================== PAGE NAVIGATION ====================
+        function showPage(page, tab = null) {
+            // Hide all pages
+            document.querySelectorAll('.page').forEach(p => {
+                p.classList.remove('active');
+            });
+            
+            // Show target page with small delay for animation
+            setTimeout(() => {
+                const targetPage = document.getElementById(page + 'Page');
+                if (targetPage) {
+                    targetPage.classList.add('active');
+                }
+            }, 50);
+
+            if (page === 'auth' && tab) {
+                switchAuthTab(tab);
+            }
+        }
+
+        function showSection(section) {
+            document.getElementById('mainDashboard').classList.toggle('hidden', section !== 'main');
+            document.getElementById('settingsSection').classList.toggle('hidden', section !== 'settings');
+        }
+
+        // ==================== AUTH ====================
+        function switchAuthTab(tab) {
+            const loginTab = document.getElementById('loginTab');
+            const registerTab = document.getElementById('registerTab');
+            const loginForm = document.getElementById('loginForm');
+            const registerForm = document.getElementById('registerForm');
+            
+            if (tab === 'login') {
+                loginTab.classList.add('active');
+                registerTab.classList.remove('active');
+                loginForm.classList.remove('hidden');
+                registerForm.classList.add('hidden');
+            } else {
+                loginTab.classList.remove('active');
+                registerTab.classList.add('active');
+                loginForm.classList.add('hidden');
+                registerForm.classList.remove('hidden');
+            }
+        }
+
+        // Initialize auth tabs
+        document.getElementById('loginTab').classList.add('active');
+
+        // Login Form
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            const user = users.find(u => u.email === email);
+
+            if (user && user.verified) {
+                currentUser = user;
+                localStorage.setItem('currentUser', JSON.stringify(user));
+                showToast('Сәтті кірдіңіз!', 'success');
+                showPage('dashboard');
+                setTimeout(() => updateDashboard(), 100);
+            } else if (user && !user.verified) {
+                sessionStorage.setItem('pendingUser', JSON.stringify(user));
+                showToast('Email-іңіз расталмаған. Растау хатын тексеріңіз.', 'warning');
+                document.getElementById('verificationEmail').textContent = email;
+                showPage('verification');
+                startVerificationTimer();
+            } else {
+                showToast('Бұл email тіркелмеген.', 'error');
+            }
+        });
+
+        // Register Form
+        document.getElementById('registerForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('registerName').value;
+            const email = document.getElementById('registerEmail').value;
+            const password = document.getElementById('registerPassword').value;
+            const passwordConfirm = document.getElementById('registerPasswordConfirm').value;
+
+            if (password !== passwordConfirm) {
+                showToast('Құпия сөздер сәйкес келмейді!', 'error');
+                return;
+            }
+
+            const users = JSON.parse(localStorage.getItem('users') || '[]');
+            if (users.find(u => u.email === email)) {
+                showToast('Бұл email бұрын тіркелген!', 'error');
+                return;
+            }
+
+            const newUser = {
+                id: Date.now(),
+                name,
+                email,
+                password: btoa(password),
+                verified: false,
+                twoFA: false,
+                createdAt: new Date().toISOString()
+            };
+
+            users.push(newUser);
+            localStorage.setItem('users', JSON.stringify(users));
+            sessionStorage.setItem('pendingUser', JSON.stringify(newUser));
+
+            // Show success message BEFORE navigating
+            showToast('Тіркелу сәтті аяқталды! Email-іңізді растаңыз.', 'success');
+            
+            // Update verification email
+            document.getElementById('verificationEmail').textContent = email;
+            
+            // Navigate to verification page
+            showPage('verification');
+            startVerificationTimer();
+            
+            // Reset form
+            this.reset();
+        });
+
+        // Password Strength
+        document.getElementById('registerPassword').addEventListener('input', function(e) {
+            const strength = Math.min(100, e.target.value.length * 12);
+            document.getElementById('passwordStrength').style.width = strength + '%';
+        });
+
+        // Toggle Password Visibility
+        function togglePassword(id) {
+            const input = document.getElementById(id);
+            input.type = input.type === 'password' ? 'text' : 'password';
+        }
+
+        // ==================== VERIFICATION ====================
+        function startVerificationTimer() {
+            verificationTime = 900;
+            updateTimerDisplay();
+            
+            if (verificationTimer) clearInterval(verificationTimer);
+            
+            verificationTimer = setInterval(() => {
+                verificationTime--;
+                updateTimerDisplay();
+                
+                if (verificationTime <= 0) {
+                    clearInterval(verificationTimer);
+                    showToast('Сілтеме мерзімі аяқталды. Қайта жіберіңіз.', 'error');
+                }
+            }, 1000);
+        }
+
+        function updateTimerDisplay() {
+            const minutes = Math.floor(verificationTime / 60);
+            const seconds = verificationTime % 60;
+            const timerEl = document.getElementById('verificationTimer');
+            if (timerEl) {
+                timerEl.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+            }
+        }
+
+        // OTP Input
+        const otpInputs = document.querySelectorAll('.otp-input');
+        otpInputs.forEach((input, index) => {
+            input.addEventListener('input', (e) => {
+                const value = e.target.value.replace(/[^0-9]/g, '');
+                e.target.value = value;
+                if (value && index < otpInputs.length - 1) {
+                    otpInputs[index + 1].focus();
+                }
+            });
+            
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Backspace' && !e.target.value && index > 0) {
+                    otpInputs[index - 1].focus();
+                }
+            });
+
+            input.addEventListener('paste', (e) => {
+                e.preventDefault();
+                const paste = (e.clipboardData || window.clipboardData).getData('text');
+                const digits = paste.replace(/[^0-9]/g, '').split('');
+                digits.forEach((digit, i) => {
+                    if (otpInputs[i]) {
+                        otpInputs[i].value = digit;
+                    }
+                });
+            });
+        });
+
+        function verifyOTP() {
+            const otp = Array.from(otpInputs).map(i => i.value).join('');
+            
+            if (otp === '123456') {
+                const pendingUser = JSON.parse(sessionStorage.getItem('pendingUser'));
+                
+                if (pendingUser) {
+                    const users = JSON.parse(localStorage.getItem('users') || '[]');
+                    const userIndex = users.findIndex(u => u.email === pendingUser.email);
+                    if (userIndex !== -1) {
+                        users[userIndex].verified = true;
+                        localStorage.setItem('users', JSON.stringify(users));
+                        
+                        currentUser = users[userIndex];
+                        localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                    }
+                }
+                
+                clearInterval(verificationTimer);
+                sessionStorage.removeItem('pendingUser');
+                showToast('Email сәтті расталды! Dashboard-қа өтіңіз.', 'success');
+                showPage('dashboard');
+                setTimeout(() => updateDashboard(), 100);
+            } else {
+                showToast('OTP код дұрыс емес! Демо код: 123456', 'error');
+            }
+        }
+
+        function resendVerification() {
+            const pendingUser = JSON.parse(sessionStorage.getItem('pendingUser'));
+            if (pendingUser) {
+                startVerificationTimer();
+                showToast('Растау хаты қайта жіберілді!', 'success');
+            }
+        }
+
+        // ==================== DASHBOARD ====================
+        function updateDashboard() {
+            if (currentUser) {
+                document.getElementById('userName').textContent = currentUser.name;
+                document.getElementById('userEmail').textContent = currentUser.email;
+                document.getElementById('userInitial').textContent = currentUser.name.charAt(0).toUpperCase();
+                document.getElementById('settingsName').value = currentUser.name;
+                document.getElementById('settingsEmail').value = currentUser.email;
+                document.getElementById('twoFABtn').textContent = currentUser.twoFA ? 'Өшіру' : 'Қосу';
+            }
+            renderAssets();
+            renderTransactions();
+        }
+
+        function renderAssets() {
+            const container = document.getElementById('assetsList');
+            if (!container) return;
+            container.innerHTML = assets.map(asset => `
+                <div class="flex items-center justify-between p-3 rounded-xl bg-[var(--bg)] hover:bg-[var(--bg-elevated)] transition-colors cursor-pointer">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-full bg-gradient-to-br ${asset.color} flex items-center justify-center text-white font-bold text-sm">${asset.symbol.charAt(0)}</div>
+                        <div>
+                            <div class="font-medium">${asset.name}</div>
+                            <div class="text-xs" style="color: var(--fg-muted)">${asset.amount} ${asset.symbol}</div>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <div class="font-medium">$${asset.value.toLocaleString()}</div>
+                        <div class="text-xs ${asset.change >= 0 ? 'text-[var(--success)]' : 'text-[var(--error)]'}">
+                            ${asset.change >= 0 ? '+' : ''}${asset.change}%
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderTransactions() {
+            const container = document.getElementById('transactionsList');
+            if (!container) return;
+            container.innerHTML = transactions.map(tx => `
+                <div class="tx-item">
+                    <div class="flex items-center justify-between">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full flex items-center justify-center ${tx.type === 'receive' ? 'bg-[var(--success)]/10' : 'bg-[var(--accent)]/10'}">
+                                <svg class="w-5 h-5 ${tx.type === 'receive' ? 'text-[var(--success)]' : 'text-[var(--accent)]'}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    ${tx.type === 'receive' 
+                                        ? '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>'
+                                        : '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>'}
+                                </svg>
+                            </div>
+                            <div>
+                                <div class="font-medium">${tx.type === 'receive' ? 'Қабылданды' : 'Жіберілді'}</div>
+                                <div class="text-xs" style="color: var(--fg-muted)">${tx.type === 'receive' ? 'Кімнен: ' + tx.from : 'Кімге: ' + tx.to}</div>
+                            </div>
+                        </div>
+                        <div class="text-right">
+                            <div class="font-medium ${tx.type === 'receive' ? 'text-[var(--success)]' : ''}">${tx.type === 'receive' ? '+' : '-'}${tx.amount}</div>
+                            <div class="text-xs" style="color: var(--fg-muted)">${tx.value}</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center justify-between mt-2 pt-2 border-t border-[var(--border)]">
+                        <span class="text-xs" style="color: var(--fg-muted)">${tx.date}</span>
+                        <span class="badge ${tx.status === 'completed' ? 'badge-success' : 'badge-warning'}">
+                            ${tx.status === 'completed' ? 'Аяқталды' : 'Өңделуде'}
+                        </span>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // ==================== USER MENU ====================
+        function toggleUserMenu() {
+            document.getElementById('userMenu').classList.toggle('hidden');
+        }
+
+        document.addEventListener('click', (e) => {
+            const menu = document.getElementById('userMenu');
+            if (menu && !e.target.closest('#userMenu') && !e.target.closest('[onclick="toggleUserMenu()"]')) {
+                menu.classList.add('hidden');
+            }
+        });
+
+        // ==================== MODALS ====================
+        function openModal(id) {
+            document.getElementById(id).classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeModal(id) {
+            document.getElementById(id).classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        // Send Form
+        document.getElementById('sendForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const amount = document.getElementById('sendAmount').value;
+            const address = document.getElementById('sendAddress').value;
+            
+            closeModal('sendModal');
+            
+            document.getElementById('successTitle').textContent = 'Аударым сәтті!';
+            document.getElementById('successMessage').textContent = `${amount} ${document.getElementById('sendCurrencyLabel').textContent} ${address.substring(0, 10)}... адресіне жіберілді.`;
+            openModal('successModal');
+            
+            this.reset();
+        });
+
+        // Currency Change
+        document.getElementById('sendCurrency').addEventListener('change', function() {
+            const labels = { btc: 'BTC', eth: 'ETH', usdt: 'USDT' };
+            document.getElementById('sendCurrencyLabel').textContent = labels[this.value];
+        });
+
+        // Copy Address
+        function copyAddress() {
+            navigator.clipboard.writeText(document.getElementById('receiveAddress').textContent);
+            showToast('Мекенжай көшірілді!', 'success');
+        }
+
+        // ==================== SETTINGS ====================
+        document.getElementById('changePasswordForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            showToast('Құпия сөз сәтті өзгертілді!', 'success');
+            this.reset();
+        });
+
+        function toggle2FA() {
+            if (currentUser) {
+                currentUser.twoFA = !currentUser.twoFA;
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                
+                const users = JSON.parse(localStorage.getItem('users') || '[]');
+                const userIndex = users.findIndex(u => u.id === currentUser.id);
+                if (userIndex !== -1) {
+                    users[userIndex].twoFA = currentUser.twoFA;
+                    localStorage.setItem('users', JSON.stringify(users));
+                }
+                
+                document.getElementById('twoFABtn').textContent = currentUser.twoFA ? 'Өшіру' : 'Қосу';
+                showToast(currentUser.twoFA ? '2FA қосылды!' : '2FA өшірілді!', 'success');
+            }
+        }
+
+        // ==================== LOGOUT ====================
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            showToast('Сәтті шықтыңыз!', 'success');
+            showPage('landing');
+        }
+
+        // ==================== TOAST ====================
+        function showToast(message, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            
+            const colors = {
+                success: 'var(--success)',
+                error: 'var(--error)',
+                warning: 'var(--warning)',
+                info: 'var(--accent)'
+            };
+            
+            const icons = {
+                success: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>',
+                error: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>',
+                warning: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>',
+                info: '<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>'
+            };
+            
+            toast.innerHTML = `
+                <svg class="w-5 h-5 shrink-0" style="color: ${colors[type]}" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    ${icons[type]}
+                </svg>
+                <span class="text-sm">${message}</span>
+            `;
+            
+            container.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.classList.add('removing');
+                setTimeout(() => toast.remove(), 300);
+            }, 4500);
+        }
+
+        // ==================== SCROLL ANIMATIONS ====================
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.reveal, .stagger').forEach(el => observer.observe(el));
+
+        // ==================== NAVBAR SCROLL ====================
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('mainNav');
+            if (nav) {
+                if (window.scrollY > 50) {
+                    nav.style.background = 'var(--bg-elevated)';
+                    nav.style.borderBottom = '1px solid var(--border)';
+                } else {
+                    nav.style.background = 'transparent';
+                    nav.style.borderBottom = 'none';
+                }
+            }
+        });
+
+        // ==================== INIT ====================
+        const savedUser = localStorage.getItem('currentUser');
+        if (savedUser) {
+            currentUser = JSON.parse(savedUser);
+        }
+
+        // Stagger animation on load
+        setTimeout(() => {
+            document.querySelectorAll('.stagger').forEach(el => el.classList.add('visible'));
+            document.querySelectorAll('.reveal').forEach(el => el.classList.add('visible'));
+        }, 100);
+
+        // Escape key to close modals
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                document.querySelectorAll('.modal-overlay.active').forEach(modal => {
+                    modal.classList.remove('active');
+                    document.body.style.overflow = '';
+                });
+            }
+        });
+
+        // Close modals on overlay click
+        document.querySelectorAll('.modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', (e) => {
+                if (e.target === overlay) {
+                    overlay.classList.remove('active');
+                    document.body.style.overflow = '';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
